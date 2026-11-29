@@ -70,7 +70,7 @@ public static class OptionalPriceDemo
         var message = forwardPrice switch
         {
             decimal price when price > 0 => $"Forward at {price:F2}",
-            decimal price => $"Negative forward at {price:F2}",
+            decimal price => $"Non-positive forward at {price:F2}",
             null => "Forward price pending"
         };
         Console.WriteLine($"    Status: {message}");
@@ -98,7 +98,7 @@ public static class OptionalPriceDemo
     // Nullable<T> is implemented as a struct with a bool HasValue field.
     // For decimal?, the struct includes the 16-byte decimal value plus
     // a HasValue bool, with alignment padding bringing the total to
-    // 20 bytes in the default layout — still a value type, no heap allocation.
+    // 24 bytes in the default layout — stored inline, no separate heap object.
     // See also: Theme 5 — Nullable Reference Types (the other half of
     // C#'s null safety story, introduced in C# 8.0).
 

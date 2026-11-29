@@ -6,7 +6,7 @@
 
 <p align="center"><strong>From C# 5 to C# 15: A Thematic Journey Through Language Evolution</strong></p>
 
-<p align="center"><em>Ninety-eight features across ten themes, composed into eight patterns — the vocabulary of modern .NET.</em></p>
+<p align="center"><em>Ninety-three features across nine themes, composed into eight patterns — the vocabulary of modern .NET.</em></p>
 
 <p align="center">
   <strong>📖 <a href="https://leanpub.com/keepingupwithc">Get the book on Leanpub</a></strong>
@@ -20,7 +20,7 @@
 
 C# is a different language than it was a decade ago. Records, pattern matching,
 nullable reference types, `Span<T>`, source generators, generic math, the
-`field` keyword, extension members, and now union types: ninety-eight features
+`field` keyword, extension members, and now union types: ninety-three features
 have shipped between C# 5 and C# 15, and most developers have caught only a
 handful.
 

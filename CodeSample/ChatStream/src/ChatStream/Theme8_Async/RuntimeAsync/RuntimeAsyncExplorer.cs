@@ -69,8 +69,9 @@ public static class RuntimeAsyncExplorerDemo
     //
     //   #:property Features=runtime-async=on
     //
-    // Opt back out of a project that inherits it with
-    //   <UseRuntimeAsync>false</UseRuntimeAsync>
+    // A project that inherits it from Directory.Build.props opts back
+    // out by removing runtime-async=on from its own Features list:
+    //   <Features>$(Features.Replace('runtime-async=on', ''))</Features>
 
     private static void ShowRuntimeAsyncComparison()
     {

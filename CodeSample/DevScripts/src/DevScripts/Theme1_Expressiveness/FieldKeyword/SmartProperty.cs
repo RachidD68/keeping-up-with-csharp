@@ -137,7 +137,10 @@ public static class SmartPropertyDemo
     // 'field' provides the middle ground. It's particularly
     // powerful with ??= for lazy initialization:
     //   public string Path { get => field ??= Compute(); }
-    // This is a thread-safe, lazy, backing-field-free property.
+    // That is lazy and needs no hand-written backing field (the
+    // compiler still generates one), but it is NOT thread-safe:
+    // two racing first reads can both run Compute(). Use Lazy<T>
+    // when the value must be computed exactly once.
     // Note: if your class has a member named 'field', you can
     // disambiguate with @field or this.field.
 
@@ -145,7 +148,7 @@ public static class SmartPropertyDemo
     // STEP 4: TRY IT — Hands-on exercise
     // ──────────────────────────────────────────────────────────
 
-    // TODO: When C# 14 is stable, convert these OldConfig
+    // TODO: Convert these OldConfig
     // properties to use the field keyword. Measure the reduction
     // in lines of code.
 

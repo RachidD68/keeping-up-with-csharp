@@ -1,16 +1,18 @@
 // Chapter 8 — Low-Level & Interop Primitives — INTERMEDIATE
 // ----------------------------------------------------------------
-// Exercise: Extend the PacketHeader struct with a Checksum field
-//   of type ushort at offset 14. Verify that Unsafe.SizeOf<PacketHeader>()
-//   still reports 16 and that round-trip serialization still works.
-//   Write a helper ushort ComputeChecksum(ReadOnlySpan<byte> packet)
-//   that XORs every byte of the header except the checksum field
-//   itself.
+// Exercise: Define PacketHeaderV2, a new 16-byte wire format in which
+//   Timestamp shrinks to a uint at offset 8, bytes 12–13 are reserved,
+//   and a ushort Checksum sits at offset 14. Verify that
+//   Unsafe.SizeOf<PacketHeaderV2>() reports 16 and that no field
+//   overlaps another. Write a helper
+//   ushort ComputeChecksum(ReadOnlySpan<byte> packet) that XORs every
+//   byte of the header except the checksum field itself.
 //
-// Hint: Look at FieldOffset(14) positioning and make sure no field
-//   overlaps.
+// Note: PacketHeader's ulong Timestamp fills bytes 8–15, so a checksum
+//   cannot be added to it in place. V2 is a new format, not an upgrade.
 // ----------------------------------------------------------------
 
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -52,6 +54,27 @@ public static class ChecksumHelper
     }
 }
 
+public static class LayoutCheck
+{
+    /// <summary>
+    /// True when every instance field's byte range [offset, offset + size)
+    /// is disjoint from every other field's range.
+    /// </summary>
+    public static bool FieldsDoNotOverlap<T>() where T : struct
+    {
+        var ranges = typeof(T)
+            .GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+            .Select(f => (Start: (int)Marshal.OffsetOf<T>(f.Name), Size: Marshal.SizeOf(f.FieldType)))
+            .OrderBy(r => r.Start)
+            .ToArray();
+
+        for (int i = 1; i < ranges.Length; i++)
+            if (ranges[i - 1].Start + ranges[i - 1].Size > ranges[i].Start)
+                return false;
+        return true;
+    }
+}
+
 public static class IntermediateDemo
 {
     public static void Run()
@@ -60,6 +83,7 @@ public static class IntermediateDemo
         Console.WriteLine(new string('─', 60));
 
         Console.WriteLine($"  Unsafe.SizeOf<PacketHeaderV2>() = {Unsafe.SizeOf<PacketHeaderV2>()}  (must be 16)");
+        Console.WriteLine($"  no field overlaps another? {LayoutCheck.FieldsDoNotOverlap<PacketHeaderV2>()}");
 
         var h = new PacketHeaderV2
         {

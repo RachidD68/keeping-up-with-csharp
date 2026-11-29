@@ -126,7 +126,7 @@ public static class StateMachineExplorerDemo
     private static Task<ChatMessage> ElideAsyncWrapper(
         string sender, string content, string channel)
     {
-        // GOOD: No async keyword → no state machine → no allocation.
+        // GOOD: No async keyword → no state machine, and one Task instead of two.
         // The Task is returned directly to the caller.
         return Task.FromResult(
             ChatMessage.Create(sender, content, channel));
@@ -199,7 +199,7 @@ public static class StateMachineExplorerDemo
         var wrapped = await UnnecessaryAsyncWrapper("Bob", "Hi!", "general");
         Console.WriteLine($"  Result: {wrapped}");
 
-        Console.WriteLine("  Elided wrapper: no state machine, no allocation.");
+        Console.WriteLine("  Elided wrapper: no state machine, one Task instead of two.");
         var elided = await ElideAsyncWrapper("Bob", "Hi!", "general");
         Console.WriteLine($"  Result: {elided}\n");
 

@@ -14,10 +14,20 @@
 // generators use a pipeline model that caches intermediate results,
 // so only changed files trigger regeneration. This makes them
 // fast enough for real-time IDE feedback.
+//
+// The cache only works if every value in the pipeline compares by
+// value. ImmutableArray<T> compares by reference, so the model wraps
+// its arrays in EquatableArray<T> (bottom of this file). Production
+// generators that key on an attribute should also prefer
+// SyntaxProvider.ForAttributeWithMetadataName; this sample keeps
+// CreateSyntaxProvider so both phases of the filter stay visible.
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text;
@@ -102,9 +112,10 @@ public sealed class AutoToStringGenerator : IIncrementalGenerator
         return new TypeToGenerate(
             Namespace: symbol.ContainingNamespace?.ToDisplayString() ?? "",
             TypeName: symbol.Name,
-            Properties: properties,
+            Properties: new EquatableArray<string>(properties),
             IsValueType: symbol.IsValueType,
-            ContainingTypes: containingTypes.ToImmutable());
+            ContainingTypes: new EquatableArray<ContainingTypeInfo>(
+                containingTypes.ToImmutable()));
     }
 
     /// <summary>
@@ -168,13 +179,16 @@ public sealed class AutoToStringGenerator : IIncrementalGenerator
             SourceText.From(sb.ToString(), Encoding.UTF8));
     }
 
-    /// <summary>Data about a type that needs ToString generation.</summary>
+    /// <summary>
+    /// Data about a type that needs ToString generation. Every member
+    /// compares by value, so an unchanged type hits the pipeline cache.
+    /// </summary>
     private sealed record TypeToGenerate(
         string Namespace,
         string TypeName,
-        ImmutableArray<string> Properties,
+        EquatableArray<string> Properties,
         bool IsValueType,
-        ImmutableArray<ContainingTypeInfo> ContainingTypes);
+        EquatableArray<ContainingTypeInfo> ContainingTypes);
 
     /// <summary>Data about a containing type wrapper.</summary>
     private sealed record ContainingTypeInfo(
@@ -182,4 +196,47 @@ public sealed class AutoToStringGenerator : IIncrementalGenerator
         bool IsValueType,
         bool IsRecord,
         bool IsStatic);
+}
+
+/// <summary>
+/// An immutable array that compares element by element. ImmutableArray&lt;T&gt;
+/// alone uses reference equality, which would defeat the generator cache.
+/// </summary>
+internal readonly struct EquatableArray<T> : IEquatable<EquatableArray<T>>, IEnumerable<T>
+    where T : IEquatable<T>
+{
+    private readonly ImmutableArray<T> _items;
+
+    public EquatableArray(ImmutableArray<T> items) => _items = items;
+
+    public int Length => _items.IsDefault ? 0 : _items.Length;
+
+    public T this[int index] => _items[index];
+
+    public bool Equals(EquatableArray<T> other)
+    {
+        if (Length != other.Length) return false;
+        for (var i = 0; i < Length; i++)
+        {
+            if (!EqualityComparer<T>.Default.Equals(_items[i], other._items[i])) return false;
+        }
+        return true;
+    }
+
+    public override bool Equals(object? obj) => obj is EquatableArray<T> other && Equals(other);
+
+    public override int GetHashCode()
+    {
+        var hash = 17;
+        for (var i = 0; i < Length; i++)
+        {
+            hash = unchecked(hash * 31 + EqualityComparer<T>.Default.GetHashCode(_items[i]!));
+        }
+        return hash;
+    }
+
+    public IEnumerator<T> GetEnumerator() =>
+        ((IEnumerable<T>)(_items.IsDefault ? ImmutableArray<T>.Empty : _items)).GetEnumerator();
+
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
