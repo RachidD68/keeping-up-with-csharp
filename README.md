@@ -155,7 +155,7 @@ You need:
 
 The First Edition (C# 5 to C# 14, .NET 10) companion code is preserved under the
 tag [`v1.1.0-csharp-14`](https://github.com/RachidD68/keeping-up-with-csharp/tree/v1.1.0-csharp-14).
-This edition's code is on `main` and under the tag `v2.0.0-csharp-15`.
+This edition's code is on `main` and under the tag [`v2.0.0-csharp-15`](https://github.com/RachidD68/keeping-up-with-csharp/tree/v2.0.0-csharp-15).
 
 ## Errata & feedback
 
