@@ -15,7 +15,7 @@ namespace TypeForge.Theme4_TypeSystem;
 //  --------
 //  C# 14 introduces a unified `extension` block syntax.
 //  You can now extend any type with properties, methods,
-//  static methods, indexers, and more — all in a clean,
+//  static methods, operators, and more — all in a clean,
 //  natural syntax.
 //
 //  WHY IT MATTERS
@@ -28,7 +28,8 @@ namespace TypeForge.Theme4_TypeSystem;
 //  ──────
 //  1. Add an extension property IsLargeArea to IShape.
 //  2. Add an extension static method Parse to string.
-//  3. Create extension indexer for TypeNode children.
+//  3. (C# 15) Add an extension indexer for TypeNode children.
+//     Worked solution: ExtensionIndexerDemo.cs.
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 /// <summary>
@@ -71,9 +72,26 @@ public static class ShapeExtensionsDemo
     private static double Diameter(this Circle circle) =>
         circle.Radius * 2;
 
-    /// <summary>Extension method for rectangle aspect ratio.</summary>
-    private static double AspectRatio(this Rectangle rect) =>
-        rect.Width / rect.Height;
+    /// <summary>
+    /// Extension method for rectangle aspect ratio. Floating-point division
+    /// doesn't throw: 1 / 0 is Infinity and 0 / 0 is NaN. So a rectangle
+    /// with a zero, negative, NaN or infinite side, or one whose ratio
+    /// overflows, is rejected here rather than leaking a nonsense ratio.
+    /// </summary>
+    internal static double AspectRatio(this Rectangle rect)
+    {
+        if (rect.Height > 0 && rect.Width >= 0
+            && double.IsFinite(rect.Width) && double.IsFinite(rect.Height))
+        {
+            double ratio = rect.Width / rect.Height;
+            if (double.IsFinite(ratio))
+                return ratio;
+        }
+
+        throw new ArgumentOutOfRangeException(
+            nameof(rect), rect,
+            "Aspect ratio needs finite sides, a positive height and a non-negative width.");
+    }
 
     /// <summary>Extension for shape comparison.</summary>
     private static IShape Larger(this IShape a, IShape b) =>
@@ -86,10 +104,12 @@ public static class ShapeExtensionsDemo
         shapes.Sum(s => s.Area);
 
     /// <summary>
-    /// Generic extension constrained to IShape.
+    /// Generic extension constrained to IShape. Unlike Larger above, it
+    /// returns T, so comparing two circles gives you a Circle back
+    /// with no cast and, for these struct shapes, no boxing.
     /// </summary>
-    private static T ScaleRadius<T>(this T shape, double factor) where T : IShape =>
-        shape; // Can't actually scale a generic shape, but shows the pattern
+    internal static T LargerOf<T>(this T shape, T other) where T : IShape =>
+        shape.Area >= other.Area ? shape : other;
 
     /// <summary>
     /// Unit conversion extension.
@@ -128,6 +148,8 @@ public static class ShapeExtensionsDemo
         Console.WriteLine("\n── Comparison Extensions ──");
         IShape larger = ((IShape)circle).Larger(rect);
         Console.WriteLine($"  Larger of circle/rect: {larger.Describe()}");
+        Circle biggerCircle = circle.LargerOf(new Circle(12)); // stays a Circle
+        Console.WriteLine($"  Larger of two circles: {biggerCircle.Describe()}");
 
         // ── 5. Collection extensions ─────────────────────────
         Console.WriteLine("\n── Collection Extensions ──");

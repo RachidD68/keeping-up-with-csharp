@@ -68,7 +68,7 @@ public static class ScriptingPatternDemo
             """);
 
         // PRODUCTION NOTES:
-        // 1. File-based apps (C# 14) would let you run this as
+        // 1. File-based apps (.NET 10 SDK) would let you run this as
         //    `dotnet run analyze.cs -- *.cs` with zero project setup.
         //
         // 2. Primary constructors + records reduce the "type tax" —

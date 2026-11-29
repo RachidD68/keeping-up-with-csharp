@@ -1,19 +1,21 @@
 // ╔══════════════════════════════════════════════════════════╗
-// ║  File-Based App Example (C# 14)                         ║
+// ║  File-Based App Example (.NET 10 SDK and later)         ║
 // ║  Run directly: dotnet run hello.cs                      ║
 // ║  No .csproj needed!                                     ║
 // ╚══════════════════════════════════════════════════════════╝
 //
-// This is a C# 14 file-based application. It runs without a
-// project file — the SDK creates a temporary project behind
-// the scenes. Perfect for quick scripts, utilities, and
-// one-off tasks.
+// This is a file-based app. It runs without a project file —
+// the .NET SDK creates a temporary project behind the scenes.
+// File-based apps arrived in the .NET 10 SDK; they are a tooling
+// feature, not a C# language version feature, so any C# version
+// the SDK supports works here. Perfect for quick scripts,
+// utilities, and one-off tasks.
 //
 // To run: dotnet run hello.cs
 // (from the scripts/ directory or with the full path)
 
 Console.WriteLine("╔══════════════════════════════════════╗");
-Console.WriteLine("║  Hello from a C# 14 file-based app! ║");
+Console.WriteLine("║  Hello from a .NET file-based app!   ║");
 Console.WriteLine("╚══════════════════════════════════════╝");
 Console.WriteLine();
 Console.WriteLine($"  Runtime: {Environment.Version}");

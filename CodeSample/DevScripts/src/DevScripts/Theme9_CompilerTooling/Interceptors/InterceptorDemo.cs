@@ -1,13 +1,13 @@
 // ╔══════════════════════════════════════════════════════════╗
 // ║  Feature: Interceptors                                   ║
-// ║  Introduced: C# 12 (Experimental); Stable in C# 14      ║
+// ║  Introduced: C# 12 (preview); stable: .NET 9.0.2xx SDK   ║
 // ║  Theme: 9 — Compiler & Tooling                          ║
 // ╚══════════════════════════════════════════════════════════╝
 
 namespace DevScripts.Theme9_CompilerTooling.Interceptors;
 
 /// <summary>
-/// Explains interceptors — a feature (stable since C# 14) that allows
+/// Explains interceptors — a feature (stable since the .NET 9.0.2xx SDK) that allows
 /// source generators to redirect method calls at compile time.
 /// This demo explains the concept with commentary and illustrative
 /// examples showing how interceptors work.
@@ -44,7 +44,7 @@ public static class InterceptorDemoClass
 
     public static void HowInterceptorsWork()
     {
-        Console.WriteLine("  HOW INTERCEPTORS WORK (C# 12 — Experimental):");
+        Console.WriteLine("  HOW INTERCEPTORS WORK (stable since .NET 9.0.2xx SDK):");
         Console.WriteLine();
         Console.WriteLine("""
                 // A source generator can "intercept" a specific call site:
@@ -53,8 +53,9 @@ public static class InterceptorDemoClass
                 //   logger.LogInformation("User {Name} logged in", name);
                 //                         ↑ file: Program.cs, line: 42, column: 5
                 //
-                // Generator produces:
-                //   [InterceptsLocation("Program.cs", 42, 5)]
+                // Generator produces (via semanticModel.GetInterceptableLocation):
+                //   [InterceptsLocation(version: 1, data: "...")]   // opaque checksum
+                //   // NOTE: the readable ("Program.cs", 42, 5) form is deprecated (CS9270)
                 //   public static void LogInformation_Intercepted(
                 //       this ILogger logger, string name)
                 //   {
@@ -68,8 +69,8 @@ public static class InterceptorDemoClass
             """);
 
         Console.WriteLine();
-        Console.WriteLine("    Current status: EXPERIMENTAL");
-        Console.WriteLine("    Requires: <InterceptorsPreviewNamespaces>");
+        Console.WriteLine("    Current status: STABLE (since .NET 9.0.2xx SDK)");
+        Console.WriteLine("    Requires opt-in: <InterceptorsNamespaces>");
         Console.WriteLine("    Used by: ASP.NET Minimal APIs, System.Text.Json");
         Console.WriteLine();
 
@@ -82,7 +83,7 @@ public static class InterceptorDemoClass
         Console.WriteLine("    ✓ Redirects specific call sites at compile time");
         Console.WriteLine("    ✓ Enables pre-compilation of templates and patterns");
         Console.WriteLine("    ✓ Used internally by ASP.NET Core for Minimal APIs");
-        Console.WriteLine("    ✓ Still experimental — API may change");
+        Console.WriteLine("    ✓ Stable since .NET 9.0.2xx SDK — still opt-in via <InterceptorsNamespaces>");
     }
 
     private static string SlowFormatMessage(string template, params object[] args) =>
@@ -106,8 +107,8 @@ public static class InterceptorDemoClass
     // without changing source code — a method call does something
     // different from what the source suggests. This is why they're
     // restricted to source generators (not user code) and require
-    // explicit opt-in via project properties. The team is carefully
-    // evaluating whether to make them stable.
+    // explicit opt-in via project properties. They are now stable
+    // (since the .NET 9.0.2xx SDK) but remain generator-only by design.
 
     // ──────────────────────────────────────────────────────────
     // STEP 4: TRY IT — Hands-on exercise
@@ -121,7 +122,7 @@ public static class InterceptorDemoClass
     public static void Run()
     {
         Console.WriteLine("──────────────────────────────────────────────────────");
-        Console.WriteLine("  Feature: Interceptors (C# 12 — Experimental)");
+        Console.WriteLine("  Feature: Interceptors (stable since .NET 9.0.2xx SDK)");
         Console.WriteLine("──────────────────────────────────────────────────────");
         Console.WriteLine();
 

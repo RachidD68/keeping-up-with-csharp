@@ -4,7 +4,7 @@ A developer toolbox of scripts and utilities demonstrating C#'s expressiveness f
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://dot.net/download) (Preview or RC)
+- [.NET 11 SDK](https://dot.net/download) (every project targets `net11.0` / C# 15 via the root `Directory.Build.props`)
 
 ## How to Run
 
@@ -19,17 +19,19 @@ For non-interactive mode (runs all demos sequentially):
 dotnet run -- --all
 ```
 
-To run the file-based app example (C# 14):
+To run the file-based app examples (a .NET 10 SDK feature; `#:include` needs .NET SDK 10.0.300 or the .NET 11 SDK):
 
 ```bash
 dotnet run scripts/hello.cs
+dotnet run scripts/daily-report.cs
+dotnet run scripts/trade-report/main.cs   # multi-file app via #:include
 ```
 
 ## Themes Covered
 
 | Theme | Name | Description |
 |-------|------|-------------|
-| **1** | Expressiveness & Boilerplate Reduction (C# 6–14) | String interpolation, primary constructors, collection expressions, and more |
+| **1** | Expressiveness & Boilerplate Reduction (C# 6–15) | String interpolation, primary constructors, collection expressions, and more |
 | **9** | Compiler & Tooling (C# 5–14) | Source generators, caller info, module initializers, interceptors |
 | **10** | Capstone | Scripting Pattern and Source Generator Pattern |
 
@@ -40,7 +42,7 @@ dotnet run scripts/hello.cs
 | String Interpolation Evolution | C# 6→11 | `Theme1_Expressiveness/StringInterpolation/TemplateEngine.cs` |
 | Expression-Bodied Members | C# 6/7 | `Theme1_Expressiveness/ExpressionBodied/MetricsCalculator.cs` |
 | Local Functions | C# 7.0/8.0 | `Theme1_Expressiveness/LocalFunctions/RecursiveParser.cs` |
-| Top-Level / File-Based Apps | C# 9/14 | `Theme1_Expressiveness/TopLevelAndFileBased/ScriptingDemo.cs` |
+| Top-Level / File-Based Apps | C# 9 / .NET 10 SDK | `Theme1_Expressiveness/TopLevelAndFileBased/ScriptingDemo.cs` |
 | File-Scoped Namespaces | C# 10 | `Theme1_Expressiveness/FileScoped/NamespaceDemo.cs` |
 | Global & Implicit Usings | C# 10 | `Theme1_Expressiveness/GlobalUsings/UsingsDemo.cs` |
 | Target-Typed new | C# 9.0 | `Theme1_Expressiveness/TargetTypedNew/CollectionFactory.cs` |
@@ -49,6 +51,7 @@ dotnet run scripts/hello.cs
 | Const Interpolated Strings | C# 10 | `Theme1_Expressiveness/ConstInterpolation/ConstantStrings.cs` |
 | Primary Constructors | C# 12 | `Theme1_Expressiveness/PrimaryConstructors/ServiceConfig.cs` |
 | Collection Expressions | C# 12 | `Theme1_Expressiveness/CollectionExpressions/DataPipeline.cs` |
+| Collection Expression Arguments | C# 15 | `Theme1_Expressiveness/CollectionExpressionArguments/CollectionExpressionArguments.cs` |
 | params Enhancements | C# 13 | `Theme1_Expressiveness/ParamsEnhancements/FlexibleApi.cs` |
 | The field Keyword | C# 14 | `Theme1_Expressiveness/FieldKeyword/SmartProperty.cs` |
 | Source Generators | C# 9.0 | `Theme9_CompilerTooling/SourceGenerators/GeneratorConsumer.cs` |
@@ -83,6 +86,7 @@ DevScripts/
 │   │   │   ├── ConstInterpolation/
 │   │   │   ├── PrimaryConstructors/
 │   │   │   ├── CollectionExpressions/
+│   │   │   ├── CollectionExpressionArguments/
 │   │   │   ├── ParamsEnhancements/
 │   │   │   └── FieldKeyword/
 │   │   ├── Theme9_CompilerTooling/
@@ -101,7 +105,9 @@ DevScripts/
 │       ├── DevScripts.Generators.csproj
 │       └── AutoToStringGenerator.cs
 ├── scripts/
-│   └── hello.cs
+│   ├── hello.cs
+│   ├── daily-report.cs
+│   └── trade-report/          # main.cs + #:include models.cs, report-formatter.cs
 ├── README.md
 └── .editorconfig
 ```

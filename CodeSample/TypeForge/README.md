@@ -14,7 +14,7 @@ dotnet run -- --all     # Run all demos sequentially
 
 ## Themes & Features
 
-### Theme 4 — Type System & OOP Flexibility (11 features)
+### Theme 4 — Type System & OOP Flexibility (16 features)
 
 | # | Feature | File | C# Version |
 |---|---------|------|------------|
@@ -30,6 +30,10 @@ dotnet run -- --all     # Run all demos sequentially
 | 10 | Abstract Classes & Virtual Dispatch | `AbstractClasses/TypeVisitor.cs` | Classic + C# 12 |
 | 11 | Operator Overloading & Conversions | `OperatorOverloading/UnitArithmetic.cs` | Classic + C# 11 |
 | 12 | Generic Constraints Showcase | `GenericConstraints/ConstraintShowcase.cs` | C# 2–13 |
+| 13 | Closed Hierarchies | `ClosedHierarchies/ClosedShapeDemo.cs` | C# 15 |
+| 14 | Extension Indexers | `ExtensionMembers/ExtensionIndexerDemo.cs` | C# 15 |
+| 15 | Static Interface Helpers (any TFM) | `StaticInterfaceMembers/StaticInterfaceHelpersDemo.cs` + `../TypeForge.Measurements/IMeasurement.cs` (netstandard2.0) | C# 15 |
+| 16 | Generic Random (NextInteger\<T\>) | `GenericMath/GenericRandomDemo.cs` | .NET 11 |
 
 ### Theme 10 — Capstone Pattern (1 pattern)
 
@@ -69,6 +73,9 @@ TypeForge/
 ├── TypeForge.sln
 ├── .editorconfig
 ├── README.md
+├── src/TypeForge.Measurements/        ← netstandard2.0 library
+│   ├── TypeForge.Measurements.csproj
+│   └── IMeasurement.cs                ← C# 15 static interface helpers
 └── src/TypeForge/
     ├── TypeForge.csproj
     ├── GlobalUsings.cs
@@ -85,12 +92,16 @@ TypeForge/
     │   ├── DefaultInterfaceMethods/PluginDefaults.cs
     │   ├── StaticAbstracts/ShapeFactory.cs
     │   ├── GenericMath/DimensionCalculator.cs
+    │   ├── GenericMath/GenericRandomDemo.cs
+    │   ├── StaticInterfaceMembers/StaticInterfaceHelpersDemo.cs
     │   ├── InterfaceHierarchies/TypeHierarchy.cs
     │   ├── SealedHierarchies/TypeNodeWalker.cs
+    │   ├── ClosedHierarchies/ClosedShapeDemo.cs
     │   ├── FileScopedTypes/InternalHelpers.cs
     │   ├── RefStructInterfaces/StackOnlyParser.cs
     │   ├── InlineArrays/FixedBufferPlugin.cs
     │   ├── ExtensionMembers/ShapeExtensions.cs
+    │   ├── ExtensionMembers/ExtensionIndexerDemo.cs
     │   ├── AbstractClasses/TypeVisitor.cs
     │   ├── OperatorOverloading/UnitArithmetic.cs
     │   └── GenericConstraints/ConstraintShowcase.cs
@@ -102,7 +113,7 @@ TypeForge/
 
 - **Static Abstract Members**: Interface contracts at the type level — factory methods, metadata, operators.
 - **Generic Math**: `INumber<T>` enables one generic method for all numeric types (int, double, decimal, etc.).
-- **Sealed Hierarchies**: TypeNode's 6 sealed variants enable exhaustive switch expression matching.
+- **Sealed Hierarchies**: TypeNode's 6 sealed variants sit under an open abstract record, so every switch needs a discard arm and the compiler cannot check exhaustiveness (the pre-C# 15 approach). See `ClosedShapeDemo` for C# 15 closed hierarchies, where it can.
 - **Interface Composition**: Small interfaces (IRenderable, IValidatable, ISerializable) compose into ITypeModel.
 - **Default Methods**: Libraries can evolve interfaces without breaking implementations.
 - **File-Scoped Types**: `file class` keeps helpers invisible outside their file.
@@ -117,5 +128,5 @@ TypeForge/
 
 ## Requirements
 
-- .NET 10 SDK (Preview)
+- .NET 11 SDK (C# 15; set for every project by the root `Directory.Build.props`)
 - No external NuGet packages required

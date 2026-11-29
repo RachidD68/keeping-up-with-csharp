@@ -10,23 +10,32 @@ namespace TypeForge.Theme4_TypeSystem;
 //  exhaustively.  Adding a new subtype doesn't produce
 //  compile-time warnings in existing switch expressions.
 //
-//  SOLUTION
+//  SOLUTION (the pre-C# 15 approach)
 //  --------
-//  Use sealed record types to create closed hierarchies.
-//  When all subtypes are sealed, the compiler CAN verify
-//  exhaustive matching (starting from C# 11 with sealed
-//  hierarchy analysis).
+//  Make every leaf a sealed record under an abstract base.
+//  Sealing the leaves stops anyone deriving from a known
+//  case, but the abstract base TypeNode stays open: code
+//  outside this file could still add a new case.  So the
+//  compiler CANNOT prove a switch exhaustive, and every
+//  walker below needs a discard (_) arm.  That arm is
+//  mandatory, not optional style.
 //
 //  WHY IT MATTERS
 //  ──────────────
-//  TypeNode has 6 variants.  A sealed hierarchy ensures
-//  that every switch expression handles all of them.  When
-//  you add a 7th variant, every switch shows a warning.
+//  TypeNode has 6 variants.  Nothing checks that each
+//  switch handles all of them.  Add a 7th variant and
+//  every switch still compiles silently: the new case
+//  falls into the discard arm at run time.  For
+//  compiler-checked exhaustiveness, see ClosedShapeDemo
+//  (C# 15 closed hierarchies), where a missing arm is
+//  warning CS8509.
 //
 //  TRY IT
 //  ──────
 //  1. Add a UnionType to the TypeNode hierarchy.
-//  2. Watch the compiler warn about missing switch cases.
+//  2. Note that no switch warns; the new case hits the
+//     discard arm (CalculateDepth throws, CountNodes
+//     returns 1, EmitCSharp returns "object").
 //  3. Implement a TypeVisitor<T> with the visitor pattern.
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -37,7 +46,8 @@ public static class TypeNodeWalkerDemo
 {
     /// <summary>
     /// Calculates the "depth" of a type (how deeply nested it is).
-    /// Switch expression handles all sealed variants.
+    /// Switch expression handles all six known variants; the
+    /// discard arm is required because TypeNode is open.
     /// </summary>
     private static int CalculateDepth(TypeNode node) => node switch
     {
@@ -161,17 +171,19 @@ public static class TypeNodeWalkerDemo
             Console.WriteLine($"  {label,-12} → [{string.Join(", ", primitives)}]");
         }
 
-        // ── 5. Exhaustive matching guarantee ─────────────────
-        Console.WriteLine("\n── Exhaustive Matching ──");
-        Console.WriteLine("  All 6 TypeNode variants handled in every switch:");
+        // ── 5. No exhaustiveness guarantee ───────────────────
+        Console.WriteLine("\n── Exhaustive Matching? Not checked ──");
+        Console.WriteLine("  All 6 known TypeNode variants handled in every switch:");
         Console.WriteLine("    PrimitiveType, ArrayType, NullableType,");
         Console.WriteLine("    GenericType, TupleType, FunctionType");
-        Console.WriteLine("  Adding a 7th variant → compile warning in each switch!");
+        Console.WriteLine("  TypeNode is an open abstract record, so each switch");
+        Console.WriteLine("  needs a discard arm. A 7th variant compiles silently");
+        Console.WriteLine("  and falls into that arm. See ClosedShapeDemo (C# 15).");
 
         // ── 6. Key insight ───────────────────────────────────
         Console.WriteLine("\n── Key Insight ──");
-        Console.WriteLine("  Sealed hierarchies + switch expressions = ");
-        Console.WriteLine("  exhaustive, type-safe recursive processing.");
-        Console.WriteLine("  The compiler is your co-pilot.");
+        Console.WriteLine("  Sealed leaves + switch expressions give type-safe");
+        Console.WriteLine("  recursive processing, but not exhaustiveness: only a");
+        Console.WriteLine("  C# 15 closed hierarchy lets the compiler check that.");
     }
 }

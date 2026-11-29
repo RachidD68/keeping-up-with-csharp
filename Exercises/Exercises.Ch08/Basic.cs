@@ -3,14 +3,14 @@
 // Exercise: Convert PerfBench's QueryPerformanceCounter /
 //   QueryPerformanceFrequency [DllImport] declarations to
 //   [LibraryImport]. Rebuild, open the generated file under
-//   obj/Debug/net10.0/generated/.../LibraryImportGenerator/, and
+//   obj/Debug/net11.0/generated/.../LibraryImportGenerator/ (set EmitCompilerGeneratedFiles=true), and
 //   read the generated marshalling code.
 //
 // Hint: The methods become partial and drop the CharSet parameter.
 // ----------------------------------------------------------------
 //
 // Note: [LibraryImport] requires the containing type to be `partial`
-// and the method to be `partial extern`. The Roslyn source generator
+// and the method to be `static partial` (no `extern`). The Roslyn source generator
 // emits the actual marshalling logic into obj/.../generated/.
 
 using System.Runtime.InteropServices;
@@ -71,7 +71,7 @@ public static class BasicDemo
             Console.WriteLine($"  Discard:    {sum}");
         }
         Console.WriteLine();
-        Console.WriteLine("  Tip: look in obj/Debug/net10.0/generated/Microsoft.Interop.LibraryImportGenerator/");
+        Console.WriteLine("  Tip: look in obj/Debug/net11.0/generated/Microsoft.Interop.LibraryImportGenerator/");
         Console.WriteLine("  to read the marshalling code the source generator emitted for each method.");
     }
 }

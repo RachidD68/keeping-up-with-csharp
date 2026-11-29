@@ -43,10 +43,13 @@ static List<(string Name, Func<Task> Action)> BuildDemoList() =>
     ("Cancellation & Shutdown",       () => GracefulShutdownDemo.RunAsync()),
     ("Task Combinators",              () => ParallelFetchDemo.RunAsync()),
     ("System.Threading.Channels",     () => MessageBusDemo.RunAsync()),
+    ("Runtime Async (.NET 11)",       () => RuntimeAsyncExplorerDemo.RunAsync()),
 
     // ── Theme 10: Capstone Patterns ──────────────────────────
     ("Capstone: Null-Safe API Pattern",  () => { NullSafeApiPatternDemo.Run(); return Task.CompletedTask; }),
     ("Capstone: Async Pipeline Pattern", () => AsyncPipelinePatternDemo.RunAsync()),
+    ("Capstone: Message Bus Pipeline",   () => MessageBusPipelineDemo.RunAsync()),
+    ("Capstone: JSON Lines + Zstandard", () => JsonLinesArchivePatternDemo.RunAsync()),
 ];
 
 // ── Interactive menu ─────────────────────────────────────────

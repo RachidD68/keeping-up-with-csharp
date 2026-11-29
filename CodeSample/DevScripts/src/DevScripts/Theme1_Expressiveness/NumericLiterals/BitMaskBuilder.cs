@@ -22,13 +22,13 @@ public static class BitMaskBuilderDemo
         Console.WriteLine("  BEFORE (C# 6.0 — Raw numeric literals):");
         Console.WriteLine();
 
-        const int permissions = 0x1F; // What bits are set? Hard to see.
-        const long budget = 1000000000; // How many zeros? Count carefully...
-        const int flags = 255; // 0xFF? 0b11111111? Who knows from decimal.
+        const int Permissions = 0x1F; // What bits are set? Hard to see.
+        const long Budget = 1000000000; // How many zeros? Count carefully...
+        const int Flags = 255; // 0xFF? 0b11111111? Who knows from decimal.
 
-        Console.WriteLine($"    Permissions: 0x1F = {permissions} (which bits?)");
-        Console.WriteLine($"    Budget: {budget} (is that 1 billion?)");
-        Console.WriteLine($"    Flags: {flags} (what's the bit pattern?)");
+        Console.WriteLine($"    Permissions: 0x1F = {Permissions} (which bits?)");
+        Console.WriteLine($"    Budget: {Budget} (is that 1 billion?)");
+        Console.WriteLine($"    Flags: {Flags} (what's the bit pattern?)");
         Console.WriteLine("    ⚠ Hard to read large numbers and bit patterns");
         Console.WriteLine();
     }
@@ -43,32 +43,32 @@ public static class BitMaskBuilderDemo
         Console.WriteLine();
 
         // Digit separators — group digits for readability
-        const long budget = 1_000_000_000; // Obviously 1 billion
-        const double pi = 3.141_592_653_589;
-        const int hexColor = 0xFF_80_20; // RGB components visible
+        const long Budget = 1_000_000_000; // Obviously 1 billion
+        const double Pi = 3.141_592_653_589;
+        const int HexColor = 0xFF_80_20; // RGB components visible
 
-        Console.WriteLine($"    Budget: {budget:N0} (1_000_000_000 — clearly 1 billion)");
-        Console.WriteLine($"    Pi: {pi} (3.141_592_653_589)");
-        Console.WriteLine($"    Color: #{hexColor:X6} (0xFF_80_20 — R,G,B groups visible)");
+        Console.WriteLine($"    Budget: {Budget:N0} (1_000_000_000 — clearly 1 billion)");
+        Console.WriteLine($"    Pi: {Pi} (3.141_592_653_589)");
+        Console.WriteLine($"    Color: #{HexColor:X6} (0xFF_80_20 — R,G,B groups visible)");
         Console.WriteLine();
 
         // Binary literals — essential for flags/permissions
-        const int read = 0b0000_0001;
-        const int write = 0b0000_0010;
-        const int execute = 0b0000_0100;
-        const int delete = 0b0000_1000;
-        const int admin = 0b0001_0000;
+        const int Read = 0b0000_0001;
+        const int Write = 0b0000_0010;
+        const int Execute = 0b0000_0100;
+        const int Delete = 0b0000_1000;
+        const int Admin = 0b0001_0000;
 
         Console.WriteLine("    Permission flags (binary literals):");
-        Console.WriteLine($"      Read:    0b{Convert.ToString(read, 2).PadLeft(8, '0')} = {read}");
-        Console.WriteLine($"      Write:   0b{Convert.ToString(write, 2).PadLeft(8, '0')} = {write}");
-        Console.WriteLine($"      Execute: 0b{Convert.ToString(execute, 2).PadLeft(8, '0')} = {execute}");
-        Console.WriteLine($"      Delete:  0b{Convert.ToString(delete, 2).PadLeft(8, '0')} = {delete}");
-        Console.WriteLine($"      Admin:   0b{Convert.ToString(admin, 2).PadLeft(8, '0')} = {admin}");
+        Console.WriteLine($"      Read:    0b{Convert.ToString(Read, 2).PadLeft(8, '0')} = {Read}");
+        Console.WriteLine($"      Write:   0b{Convert.ToString(Write, 2).PadLeft(8, '0')} = {Write}");
+        Console.WriteLine($"      Execute: 0b{Convert.ToString(Execute, 2).PadLeft(8, '0')} = {Execute}");
+        Console.WriteLine($"      Delete:  0b{Convert.ToString(Delete, 2).PadLeft(8, '0')} = {Delete}");
+        Console.WriteLine($"      Admin:   0b{Convert.ToString(Admin, 2).PadLeft(8, '0')} = {Admin}");
 
         // Combining flags
-        var userPerms = read | write;
-        var adminPerms = read | write | execute | delete | admin;
+        var userPerms = Read | Write;
+        var adminPerms = Read | Write | Execute | Delete | Admin;
         Console.WriteLine($"\n    User (R|W):    0b{Convert.ToString(userPerms, 2).PadLeft(8, '0')} = {userPerms}");
         Console.WriteLine($"    Admin (all):   0b{Convert.ToString(adminPerms, 2).PadLeft(8, '0')} = {adminPerms}");
 

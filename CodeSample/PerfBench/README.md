@@ -47,7 +47,7 @@ dotnet run -c Release -- --bench --anyCategories MemoryVsSpan      # Category fi
 | FrozenCollectionBenchmarks | `Benchmarks/FrozenCollectionBenchmarks.cs` | FrozenDictionary/Set vs Dictionary/HashSet |
 | AsyncMemoryProcessorBenchmarks | `Benchmarks/AsyncMemoryProcessorBenchmarks.cs` | Span vs Memory awaits; ArrayPool vs MemoryPool; pooled allocation loops |
 
-### Theme 7 — Low-Level & Interop (5 features)
+### Theme 7 — Low-Level & Interop (5 features + a preview sample)
 
 | # | Feature | File | C# Version |
 |---|---------|------|------------|
@@ -56,6 +56,15 @@ dotnet run -c Release -- --bench --anyCategories MemoryVsSpan      # Category fi
 | 3 | P/Invoke & LibraryImport | `PInvoke/NativeInterop.cs` | C# 12 |
 | 4 | StructLayout & Binary Protocols | `StructLayout/BinaryProtocol.cs` | Classic |
 | 5 | Function Pointers | `FunctionPointers/HighPerfCallbacks.cs` | C# 9 |
+| — | Memory-Safety Rules (preview sample, overview only; not a counted feature) | `MemorySafety/MemorySafetyPreview.cs` | C# 15 preview |
+
+The memory-safety preview code itself is a file-based app outside the
+project, so `PerfBench.csproj` stays on LangVersion 15:
+
+```bash
+cd PerfBench
+dotnet run scripts/memory-safety.cs   # opts in with LangVersion=preview + Features=updated-memory-safety-rules
+```
 
 ### Theme 10 — Capstone Patterns (2 patterns)
 

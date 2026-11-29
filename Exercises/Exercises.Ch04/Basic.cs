@@ -50,11 +50,11 @@ public static class ClassifierAfter
     {
         { Type: TradeType.Spot,   Notional.Amount: > 100_000m }       => RiskLevel.High,
         { Type: TradeType.Spot,   Notional.Amount: > 10_000m  }       => RiskLevel.Medium,
-        { Type: TradeType.Spot                                 }       => RiskLevel.Low,
+        { Type: TradeType.Spot                                }       => RiskLevel.Low,
         { Type: TradeType.Option                              }       => RiskLevel.High,
         { Type: TradeType.Swap,   Counterparty: not null      }       => RiskLevel.Medium,
         { Type: TradeType.Swap                                }       => RiskLevel.Critical,
-        _                                                              => RiskLevel.Medium
+        _                                                             => RiskLevel.Medium
     };
 }
 

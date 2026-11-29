@@ -64,6 +64,7 @@ static List<(string Name, Action Action)> BuildDemoList() =>
     ("P/Invoke & LibraryImport",         NativeInteropDemo.Run),
     ("StructLayout & Binary Protocols",  BinaryProtocolDemo.Run),
     ("Function Pointers",               HighPerfCallbacksDemo.Run),
+    ("Memory-Safety Rules (C# 15 preview)", MemorySafetyPreviewDemo.Run),
 
     // ── Theme 10: Capstone Patterns ──────────────────────────
     ("Capstone: Zero-Allocation Pipeline",   ZeroAllocPipelineDemo.Run),

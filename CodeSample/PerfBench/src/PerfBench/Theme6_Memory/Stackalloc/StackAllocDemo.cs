@@ -94,8 +94,10 @@ public static class StackAllocDemoRunner
     /// for large.  This prevents stack overflow on large inputs while
     /// avoiding heap allocation for typical small buffers.
     /// </summary>
-    private static float ComputeAverageBrightnessSafe(ReadOnlySpan<Pixel> pixels)
+    internal static float ComputeAverageBrightnessSafe(ReadOnlySpan<Pixel> pixels)
     {
+        if (pixels.IsEmpty) return 0f; // no pixels: avoid 0f / 0 (NaN)
+
         float[]? rented = null;
 
         // C# 8: stackalloc in ternary expressions

@@ -4,7 +4,7 @@ A simplified financial calculator and trade modeler demonstrating foundational C
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://dot.net/download) (Preview or RC)
+- [.NET 11 SDK](https://dot.net/download) (11.0.100 or later; the projects target `net11.0` with C# 15)
 
 ## How to Run
 
@@ -26,7 +26,7 @@ dotnet run -- --all
 | **0** | The Foundation (C# 2–4) | Generics, LINQ, lambdas, extension methods, and other bedrock features |
 | **2** | Data Modeling Revolution (C# 7–11) | Tuples, records, init-only, required members, with-expressions |
 | **3** | Pattern Matching (C# 7–11) | Type patterns, property patterns, switch expressions, list patterns |
-| **10** | Capstone | Immutable Data Pattern combining features across themes |
+| **10** | Capstone | Immutable Data and Exhaustive Domain Modeling patterns combining features across themes |
 
 ## Features Demonstrated
 
@@ -36,6 +36,7 @@ dotnet run -- --all
 | Nullable Value Types | C# 2.0 | `Theme0_Foundation/NullableValueTypes/OptionalPrice.cs` |
 | Iterators (yield) | C# 2.0 | `Theme0_Foundation/Iterators/TradeIterator.cs` |
 | LINQ | C# 3.0 | `Theme0_Foundation/Linq/TradeQueries.cs` |
+| LINQ FullJoin (tuple overloads) | .NET 11 | `Theme0_Foundation/Linq/LedgerReconciliationDemo.cs` |
 | Extension Methods | C# 3.0 | `Theme0_Foundation/ExtensionMethods/TradeExtensions.cs` |
 | Lambda Expressions | C# 3.0 | `Theme0_Foundation/LambdaExpressions/TradePredicate.cs` |
 | Expression Trees | C# 3.0 | `Theme0_Foundation/ExpressionTrees/DynamicFilter.cs` |
@@ -52,12 +53,15 @@ dotnet run -- --all
 | Required Members | C# 11 | `Theme2_DataModeling/RequiredMembers/ValidatedOrder.cs` |
 | With-Expressions | C# 9.0 | `Theme2_DataModeling/WithExpressions/TradeAmendment.cs` |
 | Readonly Members | C# 8.0 | `Theme2_DataModeling/ReadonlyMembers/MoneyStruct.cs` |
+| Union Types | C# 15 | `Theme2_DataModeling/UnionTypes/TradeResultUnion.cs` |
 | Basic Type Patterns | C# 7.0 | `Theme3_PatternMatching/BasicPatterns/TypeChecking.cs` |
 | Property Patterns | C# 8.0/10 | `Theme3_PatternMatching/PropertyPatterns/TradeValidator.cs` |
 | Switch Expressions | C# 8.0 | `Theme3_PatternMatching/SwitchExpressions/RiskClassifier.cs` |
 | Relational & Logical | C# 9.0 | `Theme3_PatternMatching/RelationalLogical/FeeCalculator.cs` |
 | List Patterns | C# 11 | `Theme3_PatternMatching/ListPatterns/SequenceAnalysis.cs` |
+| Labeled break / continue | C# 15 | `Theme3_PatternMatching/LabeledJumps/OrderBookScanDemo.cs` |
 | **Immutable Data Pattern** | Capstone | `Theme10_Capstone/ImmutableDataPattern.cs` |
+| **Pattern 8: Exhaustive Domain Modeling** | Capstone | `Theme10_Capstone/ExhaustiveDomainModelingPattern.cs` |
 
 ## Folder Structure
 
@@ -74,7 +78,7 @@ QuantLite/
 │       │   ├── Generics/
 │       │   ├── NullableValueTypes/
 │       │   ├── Iterators/
-│       │   ├── Linq/
+│       │   ├── Linq/                  # TradeQueries, LedgerReconciliationDemo
 │       │   ├── ExtensionMethods/
 │       │   ├── LambdaExpressions/
 │       │   ├── ExpressionTrees/
@@ -92,16 +96,19 @@ QuantLite/
 │       │   ├── InitOnly/
 │       │   ├── RequiredMembers/
 │       │   ├── WithExpressions/
-│       │   └── ReadonlyMembers/
+│       │   ├── ReadonlyMembers/
+│       │   └── UnionTypes/
 │       ├── Theme3_PatternMatching/
 │       │   ├── _ThemeIntro.cs
 │       │   ├── BasicPatterns/
 │       │   ├── PropertyPatterns/
 │       │   ├── SwitchExpressions/
 │       │   ├── RelationalLogical/
-│       │   └── ListPatterns/
+│       │   ├── ListPatterns/
+│       │   └── LabeledJumps/
 │       ├── Theme10_Capstone/
-│       │   └── ImmutableDataPattern.cs
+│       │   ├── ImmutableDataPattern.cs
+│       │   └── ExhaustiveDomainModelingPattern.cs
 │       └── Models/
 │           ├── Currency.cs
 │           ├── Money.cs

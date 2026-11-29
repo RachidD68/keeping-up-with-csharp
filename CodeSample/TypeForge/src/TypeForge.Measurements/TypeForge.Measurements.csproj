@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    IMeasurement lives here, compiled for netstandard2.0, so the build itself
+    proves the C# 15 rule demonstrated by StaticInterfaceHelpersDemo: non-virtual
+    static interface members compile for a target without default-interface-method
+    runtime support. Build with -p:LangVersion=14 and this project fails (CS9327).
+    TargetFramework overrides the net11.0 set by the root Directory.Build.props;
+    LangVersion 15 is inherited from it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

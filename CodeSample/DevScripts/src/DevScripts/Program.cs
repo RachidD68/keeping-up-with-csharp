@@ -15,6 +15,7 @@ using DevScripts.Theme1_Expressiveness.DefaultLiterals;
 using DevScripts.Theme1_Expressiveness.ConstInterpolation;
 using DevScripts.Theme1_Expressiveness.PrimaryConstructors;
 using DevScripts.Theme1_Expressiveness.CollectionExpressions;
+using DevScripts.Theme1_Expressiveness.CollectionExpressionArguments;
 using DevScripts.Theme1_Expressiveness.ParamsEnhancements;
 using DevScripts.Theme1_Expressiveness.FieldKeyword;
 using DevScripts.Theme9_CompilerTooling.SourceGenerators;
@@ -42,11 +43,11 @@ static void PrintBanner()
     Console.WriteLine();
     Console.WriteLine("╔══════════════════════════════════════════════════════════╗");
     Console.WriteLine("║                                                          ║");
-    Console.WriteLine("║   DevScripts — Developer Toolbox                        ║");
-    Console.WriteLine("║   Keeping Up with C#: From C# 5 to C# 14               ║");
+    Console.WriteLine("║   DevScripts — Developer Toolbox                         ║");
+    Console.WriteLine("║   Keeping Up with C#: From C# 5 to C# 15                 ║");
     Console.WriteLine("║                                                          ║");
-    Console.WriteLine("║   Themes: 1 (Expressiveness), 9 (Compiler & Tooling),   ║");
-    Console.WriteLine("║           10 (Capstone)                                 ║");
+    Console.WriteLine("║   Themes: 1 (Expressiveness), 9 (Compiler & Tooling),    ║");
+    Console.WriteLine("║           10 (Capstone)                                  ║");
     Console.WriteLine("║                                                          ║");
     Console.WriteLine("╚══════════════════════════════════════════════════════════╝");
     Console.WriteLine();
@@ -67,6 +68,7 @@ static List<(string Category, string Name, Action Run)> BuildDemoList() =>
     ("Theme 1: Expressiveness", "Const Interpolated Strings", ConstantStringsDemo.Run),
     ("Theme 1: Expressiveness", "Primary Constructors", ServiceConfigDemo.Run),
     ("Theme 1: Expressiveness", "Collection Expressions", DataPipelineDemo.Run),
+    ("Theme 1: Expressiveness", "Collection Expression Arguments", CollectionExpressionArgumentsDemo.Run),
     ("Theme 1: Expressiveness", "params Enhancements", FlexibleApiDemo.Run),
     ("Theme 1: Expressiveness", "The field Keyword", SmartPropertyDemo.Run),
 

@@ -214,16 +214,22 @@ public static class AsyncMemoryProcessorDemo
     /// Async pipeline that reads sensor data using pooled memory.
     /// Shows the production pattern: rent → async process → return.
     /// </summary>
-    private static async Task<double> ProcessSensorBatchAsync(
+    internal static async Task<double> ProcessSensorBatchAsync(
         SensorReading[] source, int batchSize)
     {
+        // Pooled memory is not cleared: slots this call doesn't write
+        // still hold whatever the previous renter left. So size the
+        // working buffer by what we actually fill, and divide by that.
+        int count = Math.Min(batchSize, source.Length);
+        if (count == 0) return 0.0;
+
         // Rent a buffer that outlives each await
-        using IMemoryOwner<double> owner = MemoryPool<double>.Shared.Rent(batchSize);
-        Memory<double> buffer = owner.Memory[..batchSize];
+        using IMemoryOwner<double> owner = MemoryPool<double>.Shared.Rent(count);
+        Memory<double> buffer = owner.Memory[..count];
 
         // Fill the buffer (could be an async read from a stream)
         Span<double> span = buffer.Span;
-        for (var i = 0; i < batchSize && i < source.Length; i++)
+        for (var i = 0; i < count; i++)
             span[i] = source[i].Value;
 
         await Task.Yield(); // simulate async boundary
@@ -234,7 +240,7 @@ public static class AsyncMemoryProcessorDemo
         foreach (var v in readSpan)
             sum += v;
 
-        return sum / batchSize;
+        return sum / count;
     }
 
     // ── 6. Memory<T>.Pin() ───────────────────────────────────

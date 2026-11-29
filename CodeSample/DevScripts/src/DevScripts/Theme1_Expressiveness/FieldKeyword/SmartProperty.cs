@@ -89,7 +89,9 @@ public static class SmartPropertyDemo
         Console.WriteLine();
         Console.WriteLine("    More field keyword patterns:");
         Console.WriteLine("""
-                // Lazy initialization:
+                // Lazy initialization (not thread-safe: two racing
+                // first reads can both run ComputeFullPath; use
+                // Lazy<T> when it must run exactly once):
                 // public string FullPath
                 // {
                 //     get => field ??= ComputeFullPath();

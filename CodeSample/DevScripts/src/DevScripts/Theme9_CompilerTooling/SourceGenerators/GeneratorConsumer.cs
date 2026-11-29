@@ -118,7 +118,7 @@ public static partial class GeneratorConsumerDemo
     // TODO: Add a new class decorated with [AutoToString] and
     // verify the generator produces a ToString() method.
     // Then look at the generated code in:
-    //   obj/Debug/net10.0/generated/DevScripts.Generators/...
+    //   obj/Debug/net11.0/generated/DevScripts.Generators/...
 
     /// <summary>Manual ToString implementation (the "before").</summary>
     private sealed class ManualLogEntry

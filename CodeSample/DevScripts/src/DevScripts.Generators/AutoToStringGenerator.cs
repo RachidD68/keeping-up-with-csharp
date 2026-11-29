@@ -1,4 +1,4 @@
-// ╔══════════════════════════════════════════════════════════╗
+﻿// ╔══════════════════════════════════════════════════════════╗
 // ║  Source Generator: AutoToStringGenerator                ║
 // ║  Generates ToString() methods for [AutoToString] types  ║
 // ║  Theme: 9 — Compiler & Tooling                          ║
@@ -34,8 +34,8 @@ public sealed class AutoToStringGenerator : IIncrementalGenerator
     /// <summary>
     /// The name of the attribute that triggers generation.
     /// </summary>
-    private const string AttributeName = "AutoToString";
-    private const string AttributeFullName = "DevScripts.Models.AutoToStringAttribute";
+    private const string _attributeName = "AutoToString";
+    private const string _attributeFullName = "DevScripts.Models.AutoToStringAttribute";
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
@@ -73,7 +73,7 @@ public sealed class AutoToStringGenerator : IIncrementalGenerator
 
         // Check for the AutoToString attribute
         var hasAttribute = symbol.GetAttributes()
-            .Any(a => a.AttributeClass?.ToDisplayString() == AttributeFullName);
+            .Any(a => a.AttributeClass?.ToDisplayString() == _attributeFullName);
 
         if (!hasAttribute) return null;
 

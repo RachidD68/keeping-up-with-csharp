@@ -12,6 +12,19 @@ dotnet run              # Interactive menu
 dotnet run -- --all     # Run all demos sequentially
 ```
 
+### Runtime Async comparison scripts
+
+ChatStream itself compiles with classic async. The live-stack comparison is a
+pair of file-based apps that `#:include` the same
+`src/ChatStream/Theme8_Async/RuntimeAsync/StackProbe.cs` and differ only by
+`#:property Features=runtime-async=on`:
+
+```bash
+cd scripts
+dotnet run async-stack-classic.cs
+dotnet run async-stack-runtime.cs
+```
+
 ## Themes & Features
 
 ### Theme 5 — Safety & Robustness (8 features)
@@ -27,7 +40,7 @@ dotnet run -- --all     # Run all demos sequentially
 | 7 | CallerArgumentExpression | `CallerArgExpression/Guard.cs` | C# 10 |
 | 8 | System.Threading.Lock | `NewLockObject/ThreadSafeRoom.cs` | C# 13 |
 
-### Theme 8 — Async, Concurrency & Streaming (9 features)
+### Theme 8 — Async, Concurrency & Streaming (10 features)
 
 | # | Feature | File | C# Version |
 |---|---------|------|------------|
@@ -40,13 +53,15 @@ dotnet run -- --all     # Run all demos sequentially
 | 7 | Cancellation & Shutdown | `Cancellation/GracefulShutdown.cs` | C# 5+ |
 | 8 | Task Combinators | `TaskCombinators/ParallelFetch.cs` | C# 5 / .NET 9 |
 | 9 | System.Threading.Channels | `Channels/MessageBus.cs` | .NET Core 3.0+ |
+| 10 | Runtime Async (opt-in) | `RuntimeAsync/RuntimeAsyncExplorer.cs` + `RuntimeAsync/StackProbe.cs` | .NET 11 / C# 15 |
 
-### Theme 10 — Capstone Patterns (2 patterns)
+### Theme 10 — Capstone Patterns (3 patterns)
 
 | Pattern | File | Features Combined |
 |---------|------|-------------------|
 | Null-Safe API | `Theme10_Capstone/NullSafeApiPattern.cs` | Nullable refs, ?., ??=, Guards, exception filters, pattern matching |
 | Async Pipeline | `Theme10_Capstone/AsyncPipelinePattern.cs` | async/await, ValueTask, IAsyncEnumerable, Channels, WhenAll, cancellation |
+| JSON Lines + Zstandard Archive | `Theme10_Capstone/JsonLinesArchivePattern.cs` | IAsyncEnumerable, `JsonSerializer.SerializeAsyncEnumerable(topLevelValues: true)`, `DeserializeAsyncEnumerable`, `ZstandardStream` |
 
 ## Domain Model
 
@@ -66,6 +81,9 @@ ChatStream/
 ├── ChatStream.sln
 ├── .editorconfig
 ├── README.md
+├── scripts/
+│   ├── async-stack-classic.cs
+│   └── async-stack-runtime.cs
 └── src/ChatStream/
     ├── ChatStream.csproj
     ├── GlobalUsings.cs
@@ -97,10 +115,12 @@ ChatStream/
     │   ├── ConfigureAwait/ContextExplorer.cs
     │   ├── Cancellation/GracefulShutdown.cs
     │   ├── TaskCombinators/ParallelFetch.cs
-    │   └── Channels/MessageBus.cs
+    │   ├── Channels/MessageBus.cs
+    │   └── RuntimeAsync/RuntimeAsyncExplorer.cs, StackProbe.cs
     └── Theme10_Capstone/
         ├── NullSafeApiPattern.cs
-        └── AsyncPipelinePattern.cs
+        ├── AsyncPipelinePattern.cs
+        └── JsonLinesArchivePattern.cs
 ```
 
 ## Key Concepts
@@ -121,5 +141,5 @@ ChatStream/
 
 ## Requirements
 
-- .NET 10 SDK (Preview)
+- .NET 11 SDK (C# 15)
 - No external NuGet packages required

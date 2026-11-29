@@ -1,6 +1,6 @@
 // ╔══════════════════════════════════════════════════════════╗
 // ║  Feature: Top-Level Statements & File-Based Apps        ║
-// ║  Introduced: C# 9.0 (top-level) / C# 14 (file-based)  ║
+// ║  Introduced: C# 9 (top-level) / .NET 10 SDK (files)     ║
 // ║  Theme: 1 — Expressiveness & Boilerplate Reduction      ║
 // ╚══════════════════════════════════════════════════════════╝
 
@@ -8,7 +8,7 @@ namespace DevScripts.Theme1_Expressiveness.TopLevelAndFileBased;
 
 /// <summary>
 /// Demonstrates top-level statements (C# 9) and file-based apps
-/// (C# 14) — the journey from 15 lines of ceremony to 1 line
+/// (.NET 10 SDK) — the journey from 15 lines of ceremony to 1 line
 /// of code.
 /// </summary>
 public static class ScriptingDemoClass
@@ -42,12 +42,12 @@ public static class ScriptingDemoClass
     }
 
     // ──────────────────────────────────────────────────────────
-    // STEP 2: THE SOLUTION — The modern way (C# 9/14)
+    // STEP 2: THE SOLUTION — The modern way (C# 9 / .NET 10 SDK)
     // ──────────────────────────────────────────────────────────
 
     public static void WithTopLevel()
     {
-        Console.WriteLine("  AFTER (C# 9 → C# 14 — Minimal ceremony):");
+        Console.WriteLine("  AFTER (C# 9 → .NET 10 SDK — Minimal ceremony):");
         Console.WriteLine();
 
         Console.WriteLine("    C# 9 — Top-level statements:");
@@ -60,7 +60,7 @@ public static class ScriptingDemoClass
             """);
 
         Console.WriteLine();
-        Console.WriteLine("    C# 14 — File-based apps (dotnet run file.cs):");
+        Console.WriteLine("    .NET 10 SDK — File-based apps (dotnet run file.cs):");
         Console.WriteLine("""
                 // hello.cs:
                 // Console.WriteLine("Hello from a single file!");
@@ -79,7 +79,7 @@ public static class ScriptingDemoClass
 
         Console.WriteLine();
         Console.WriteLine("    ✓ C# 9: One file, no ceremony — ideal for small programs");
-        Console.WriteLine("    ✓ C# 14: No project needed — true scripting experience");
+        Console.WriteLine("    ✓ .NET 10 SDK: No project needed — true scripting experience");
         Console.WriteLine("    ✓ Still full C# — not a subset or scripting language");
     }
 
@@ -89,7 +89,7 @@ public static class ScriptingDemoClass
 
     // WHY THIS MATTERS:
     // Top-level statements made C# competitive with Python and
-    // JavaScript for quick scripts. File-based apps (C# 14) take
+    // JavaScript for quick scripts. File-based apps (.NET 10 SDK) take
     // it further — no .csproj, no solution, just a .cs file.
     // This lowers the barrier for beginners (no "why do I need
     // all this scaffolding?") and for experienced devs writing
@@ -101,7 +101,7 @@ public static class ScriptingDemoClass
     // this with typeof(Program) — it exists, even though you
     // didn't write it. Only one file per project can have top-level
     // statements (the compiler chooses it as the entry point).
-    // File-based apps (C# 14) are even simpler — the compiler
+    // File-based apps (.NET 10 SDK) are even simpler — the SDK
     // creates a temporary project behind the scenes.
 
     // ──────────────────────────────────────────────────────────
@@ -117,7 +117,7 @@ public static class ScriptingDemoClass
     public static void Run()
     {
         Console.WriteLine("──────────────────────────────────────────────────────");
-        Console.WriteLine("  Feature: Top-Level Statements / File-Based Apps (C# 9/14)");
+        Console.WriteLine("  Feature: Top-Level Statements / File-Based Apps (C# 9 / .NET 10 SDK)");
         Console.WriteLine("──────────────────────────────────────────────────────");
         Console.WriteLine();
 

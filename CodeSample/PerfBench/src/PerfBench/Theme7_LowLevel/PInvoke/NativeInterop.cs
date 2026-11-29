@@ -298,8 +298,9 @@ public static partial class NativeInteropDemo
     // LibraryImport.
 
     // GOING DEEPER:
-    // The source generator creates a file in:
-    //   obj/Debug/net10.0/generated/Microsoft.Interop.LibraryImportGenerator/
+    // With <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    // in the project file, the source generator writes a file in:
+    //   obj/Debug/net11.0/generated/Microsoft.Interop.LibraryImportGenerator/
     // Open it to see exactly how strings are pinned, buffers
     // are allocated, and error codes are captured.  This is the
     // same code you would have written by hand — but now the

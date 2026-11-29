@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    Keeping Up with C#, Second Edition: every companion project targets
+    .NET 11 and C# 15. LangVersion is pinned to 15, not "preview": on the
+    .NET 11 SDK, "preview" means features beyond C# 15. The one preview-only
+    sample (PerfBench/scripts/memory-safety.cs) opts in on its own.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
+  </PropertyGroup>
+</Project>

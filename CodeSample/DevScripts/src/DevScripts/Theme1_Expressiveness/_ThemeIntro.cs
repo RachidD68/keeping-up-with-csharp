@@ -1,12 +1,14 @@
 // ╔══════════════════════════════════════════════════════════╗
 // ║  Theme 1 — Expressiveness & Boilerplate Reduction       ║
-// ║  (C# 6–14)                                             ║
+// ║  (C# 6–15)                                             ║
 // ║  "Write less ceremony, express more intent"             ║
 // ╚══════════════════════════════════════════════════════════╝
 //
-// Theme 1 is the widest theme in the book — 16 features spanning
-// nine C# versions. It traces the relentless war on boilerplate:
-// from string interpolation (C# 6) to the field keyword (C# 14).
+// Theme 1 is the widest theme in the book — 18 features spanning
+// ten C# versions plus the .NET SDK. It traces the relentless war
+// on boilerplate: from string interpolation (C# 6) to collection
+// expression arguments (C# 15), with file-based apps (a .NET 10
+// SDK feature, not a language version) along the way.
 //
 // Each feature removes a few lines of ceremony, and together they
 // transform verbose, noisy code into clean, intent-revealing
@@ -27,7 +29,7 @@ namespace DevScripts.Theme1_Expressiveness;
 public static class Theme1Intro
 {
     /// <summary>The theme title for display.</summary>
-    public const string Title = "Theme 1 — Expressiveness & Boilerplate Reduction (C# 6–14)";
+    public const string Title = "Theme 1 — Expressiveness & Boilerplate Reduction (C# 6–15)";
 
     /// <summary>The theme tagline.</summary>
     public const string Tagline = "Write less ceremony, express more intent";

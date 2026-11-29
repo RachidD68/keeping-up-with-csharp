@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace ChatStream.Theme5_Safety;
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -26,7 +28,8 @@ namespace ChatStream.Theme5_Safety;
 //  TRY IT
 //  ──────
 //  1. Remove a null check — observe the compiler warning.
-//  2. Add [NotNullWhen(true)] to TryFindMessage.
+//  2. Delete [NotNullWhen(true)] from TryFindMessage and
+//     watch found.Content light up with CS8602.
 //  3. Create a MessageStore that returns string? vs string.
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -69,13 +72,14 @@ public static class SafeMessageApiDemo
     }
 
     /// <summary>
-    /// Try-pattern with nullable analysis — compiler tracks
-    /// the relationship between return value and out parameter.
+    /// Try-pattern with nullable analysis. [NotNullWhen(true)] is what
+    /// tells the compiler that a true return means result is non-null;
+    /// without it, result stays maybe-null even inside the if.
     /// </summary>
     private static bool TryFindMessage(
         IReadOnlyList<ChatMessage> messages,
         string sender,
-        out ChatMessage? result)
+        [NotNullWhen(true)] out ChatMessage? result)
     {
         foreach (var msg in messages)
         {
@@ -149,9 +153,9 @@ public static class SafeMessageApiDemo
         Console.WriteLine("\n── Try-Pattern ──");
         if (TryFindMessage(messages, "Bob", out var found))
         {
-            // 'found' is narrowed to non-null inside this block
-            // because the method returned true.
-            Console.WriteLine($"  Found Bob's message: {found}");
+            // [NotNullWhen(true)] narrows 'found' to non-null here
+            // once the method has returned true.
+            Console.WriteLine($"  Found Bob's message: {found.Content}");
         }
         if (!TryFindMessage(messages, "Unknown", out _))
         {

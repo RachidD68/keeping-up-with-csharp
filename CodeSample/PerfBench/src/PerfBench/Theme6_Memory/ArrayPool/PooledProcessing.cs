@@ -66,8 +66,10 @@ public static class PooledProcessingDemo
     /// Pool-backed: Rent an array, use it, Return it.
     /// The same physical memory is reused across calls.
     /// </summary>
-    private static double ProcessSensorBatchPooled(ReadOnlySpan<SensorReading> readings)
+    internal static double ProcessSensorBatchPooled(ReadOnlySpan<SensorReading> readings)
     {
+        if (readings.IsEmpty) return 0.0; // no readings: avoid 0 / 0 (NaN)
+
         // Rent may return an array LARGER than requested.
         // Always use readings.Length, not buffer.Length.
         double[] buffer = ArrayPool<double>.Shared.Rent(readings.Length);

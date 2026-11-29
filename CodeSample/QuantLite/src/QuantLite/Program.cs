@@ -23,11 +23,13 @@ using QuantLite.Theme2_DataModeling.InitOnly;
 using QuantLite.Theme2_DataModeling.RequiredMembers;
 using QuantLite.Theme2_DataModeling.WithExpressions;
 using QuantLite.Theme2_DataModeling.ReadonlyMembers;
+using QuantLite.Theme2_DataModeling.UnionTypes;
 using QuantLite.Theme3_PatternMatching.BasicPatterns;
 using QuantLite.Theme3_PatternMatching.PropertyPatterns;
 using QuantLite.Theme3_PatternMatching.SwitchExpressions;
 using QuantLite.Theme3_PatternMatching.RelationalLogical;
 using QuantLite.Theme3_PatternMatching.ListPatterns;
+using QuantLite.Theme3_PatternMatching.LabeledJumps;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -53,7 +55,7 @@ static void PrintBanner()
     Console.WriteLine("╔══════════════════════════════════════════════════════════╗");
     Console.WriteLine("║                                                          ║");
     Console.WriteLine("║   QuantLite — Simplified Financial Calculator            ║");
-    Console.WriteLine("║   Keeping Up with C#: From C# 5 to C# 14               ║");
+    Console.WriteLine("║   Keeping Up with C#: From C# 5 to C# 15               ║");
     Console.WriteLine("║                                                          ║");
     Console.WriteLine("║   Themes: 0 (Foundation), 2 (Data Modeling),            ║");
     Console.WriteLine("║           3 (Pattern Matching), 10 (Capstone)           ║");
@@ -69,6 +71,7 @@ static List<(string Category, string Name, Action Run)> BuildDemoList() =>
     ("Theme 0: Foundation", "Nullable Value Types", OptionalPriceDemo.Run),
     ("Theme 0: Foundation", "Iterators (yield return)", TradeIteratorDemo.Run),
     ("Theme 0: Foundation", "LINQ", TradeQueriesDemo.Run),
+    ("Theme 0: Foundation", "LINQ FullJoin (Ledger Reconciliation)", LedgerReconciliationDemo.Run),
     ("Theme 0: Foundation", "Extension Methods", TradeExtensionsDemo.Run),
     ("Theme 0: Foundation", "Lambda Expressions", TradePredicateDemo.Run),
     ("Theme 0: Foundation", "Expression Trees", DynamicFilterDemo.Run),
@@ -87,6 +90,7 @@ static List<(string Category, string Name, Action Run)> BuildDemoList() =>
     ("Theme 2: Data Modeling", "Required Members", ValidatedOrderDemo.Run),
     ("Theme 2: Data Modeling", "With-Expressions", TradeAmendmentDemo.Run),
     ("Theme 2: Data Modeling", "Readonly Members", MoneyStructDemo.Run),
+    ("Theme 2: Data Modeling", "Union Types", TradeResultUnionDemo.Run),
 
     // Theme 3 — Pattern Matching
     ("Theme 3: Pattern Matching", "Basic Type Patterns", TypeCheckingDemo.Run),
@@ -94,9 +98,11 @@ static List<(string Category, string Name, Action Run)> BuildDemoList() =>
     ("Theme 3: Pattern Matching", "Switch Expressions", RiskClassifierDemo.Run),
     ("Theme 3: Pattern Matching", "Relational & Logical Patterns", FeeCalculatorDemo.Run),
     ("Theme 3: Pattern Matching", "List Patterns", SequenceAnalysisDemo.Run),
+    ("Theme 3: Pattern Matching", "Labeled break / continue", OrderBookScanDemo.Run),
 
     // Theme 10 — Capstone
     ("Theme 10: Capstone", "Immutable Data Pattern", ImmutableDataPatternDemo.Run),
+    ("Theme 10: Capstone", "Pattern 8: Exhaustive Domain Modeling", ExhaustiveDomainModelingPatternDemo.Run),
 ];
 
 static void RunInteractiveMenu(List<(string Category, string Name, Action Run)> demos)
