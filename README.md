@@ -8,6 +8,10 @@
 
 <p align="center"><em>Ninety-eight features across ten themes, composed into eight patterns — the vocabulary of modern .NET.</em></p>
 
+<p align="center">
+  <strong>📖 <a href="https://leanpub.com/keepingupwithc">Get the book on Leanpub</a></strong>
+</p>
+
 <p align="center"><sub>This repository hosts the companion code, errata, and reader feedback for the book. .NET 11 · C# 15.</sub></p>
 
 ---
@@ -173,8 +177,9 @@ without the `errata` label.
 
 - The **companion code** in this repository is released under the
   [MIT License](./LICENSE) — use it, fork it, build on it freely.
-- The **book** itself (Second Edition) is sold separately; the full copyright
-  page is inside the book.
+- The **book** itself (Second Edition) is available on
+  [Leanpub](https://leanpub.com/keepingupwithc); the full copyright page is
+  inside the book.
 
 ---
 
